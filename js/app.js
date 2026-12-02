@@ -250,9 +250,24 @@
         v.playsInline = true;
         v.setAttribute('playsinline', '');
         v.preload = 'metadata';
+        v.setAttribute('muted', '');
+        // Imagem de capa: no iPhone o vídeo não mostra nada até começar a tocar
+        v.poster = src.replace(/\.mp4$/i, '.poster.jpg');
         v.setAttribute('aria-label', 'Vídeo de ' + p.nome);
         slide.appendChild(v);
         slide.appendChild(el('span', 'galeria__selo', '▶ Vídeo'));
+
+        // Botão de play: aparece quando o vídeo está parado (ex.: iPhone no Modo de Pouca Energia não toca sozinho)
+        const tocar = el('button', 'galeria__play', '▶');
+        tocar.type = 'button';
+        tocar.setAttribute('aria-label', 'Tocar vídeo de ' + p.nome);
+        tocar.addEventListener('click', function () {
+          const t = v.play();
+          if (t && t.catch) t.catch(function () {});
+        });
+        v.addEventListener('play', function () { tocar.hidden = true; });
+        v.addEventListener('pause', function () { tocar.hidden = false; });
+        slide.appendChild(tocar);
 
         if (observadorVideo) observadorVideo.observe(v);
       } else {
