@@ -11,6 +11,7 @@ const CUPONS = [
 ];
 
 const CATEGORIAS = [
+  { id: 'natal', nome: '🎄 Natal' },
   { id: 'todos', nome: 'Tudo' },
   { id: 'bolachinhas', nome: 'Bolachinhas' },
   { id: 'doces', nome: 'Doces' },
@@ -20,6 +21,7 @@ const CATEGORIAS = [
 // Cada produto tem:
 //   midias: lista de arquivos (fotos .jpeg/.jpg ou vídeos .mp4). Mais de um vira galeria de arrastar.
 //   (deixe os vídeos primeiro na lista para aparecerem antes das fotos)
+//   categoria: um id ou uma lista de ids (ex.: ['pudins', 'natal'] aparece nas duas abas).
 //   opcoes: tamanhos/quantidades do menor para o maior; a primeira já vem selecionada.
 const KG = [
   { rotulo: '250 g', preco: 9.5 },
@@ -127,13 +129,76 @@ const PRODUTOS = [
     descricao: 'Porção aproximada de 8 fatias.',
     midias: ['img/novos/pudim pequeno.jpeg'],
     opcoes: [{ rotulo: '900 g', preco: 35 }],
-    categoria: 'pudins',
+    categoria: ['pudins', 'natal'],
   },
   {
     nome: 'Pudim grande',
     descricao: 'Porção aproximada de 16 fatias.',
     midias: ['img/novos/pudim grande.jpeg'],
     opcoes: [{ rotulo: '1,6 kg', preco: 45 }],
-    categoria: 'pudins',
+    categoria: ['pudins', 'natal'],
+  },
+  {
+    nome: 'Trufa lembrança natalina',
+    descricao: 'Sabor brigadeiro.',
+    midias: ['img/natal/trufa-lembranca.mp4', 'img/natal/trufa-lembranca.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 8 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Pão de mel natalino',
+    descricao: 'Recheio de doce de leite.',
+    midias: ['img/natal/pao-de-mel-natalino.mp4', 'img/natal/pao-de-mel-natalino.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 15 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Quadradinho dois amores',
+    descricao: 'Brigadeiro branco com tradicional.',
+    midias: ['img/natal/quadradinho-dois-amores.mp4', 'img/natal/quadradinho-dois-amores.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 8 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Caixa brownie grande',
+    descricao: 'Recheios de brigadeiro com ninho com Nutella ou doce de leite.',
+    midias: ['img/natal/caixa-brownie-grande-1.jpeg', 'img/natal/caixa-brownie-grande-2.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 40 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Árvore natalina',
+    descricao: 'Recheio de brigadeiro.',
+    midias: ['img/natal/arvore-natalina.mp4', 'img/natal/arvore-natalina.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 12 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Barra Papai Noel',
+    descricao: 'Brigadeiro tradicional ou ninho.',
+    midias: ['img/natal/barra-papai-noel.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 20 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Caixinha de mini brownies',
+    descricao: 'Vem com: 2 ninho com Oreo, 2 brigadeiro e 2 brigadeiro com nozes.',
+    midias: ['img/natal/caixinha-mini-brownies.mp4', 'img/natal/caixinha-mini-brownies.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 20 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Sacola doce Natal',
+    descricao: 'Vem com: 5 cookies tradicionais, 1 cookie red velvet e 6 mini pães de mel.',
+    midias: ['img/natal/sacola-doce-natal.mp4', 'img/natal/sacola-doce-natal.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 30 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Bolachas natalinas',
+    descricao: 'Bolachas amantegadas decoradas com chocolate.',
+    midias: ['img/natal/bolachas-natalinas.mp4', 'img/natal/bolachas-natalinas.jpeg'],
+    opcoes: [{ rotulo: 'Aprox. 250 g', preco: 20 }],
+    categoria: 'natal',
   },
 ];

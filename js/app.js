@@ -6,7 +6,7 @@
   const contagem = document.getElementById('contagem');
 
   const produtos = PRODUTOS.slice(0, LOJA.maxProdutos);
-  let categoriaAtual = 'todos';
+  let categoriaAtual = CATEGORIAS[0].id;
 
   function linkWhatsApp(texto) {
     return 'https://wa.me/' + LOJA.whatsapp + '?text=' + encodeURIComponent(texto);
@@ -455,15 +455,24 @@
     });
   }
 
+  function donoDaAba(p) { return [].concat(p.categoria)[0] === categoriaAtual ? 0 : 1; }
+
   function renderGrade() {
     const lista = categoriaAtual === 'todos'
       ? produtos
-      : produtos.filter(function (p) { return p.categoria === categoriaAtual; });
+      : produtos
+          .filter(function (p) { return [].concat(p.categoria).indexOf(categoriaAtual) !== -1; })
+          // produtos de outra categoria principal (ex.: pudins no Natal) vêm por último
+          .sort(function (a, b) { return donoDaAba(a) - donoDaAba(b); });
+
+    document.getElementById('natal-banner').hidden = categoriaAtual !== 'natal';
 
     if (observadorVideo) observadorVideo.disconnect();
     grade.innerHTML = '';
     if (!lista.length) {
-      grade.appendChild(el('p', 'vazio', 'Nenhum produto nesta categoria.'));
+      grade.appendChild(el('p', 'vazio', categoriaAtual === 'natal'
+        ? 'Em breve, novidades de Natal por aqui! 🎁'
+        : 'Nenhum produto nesta categoria.'));
     } else {
       lista.forEach(function (p) { grade.appendChild(cartao(p)); });
     }
