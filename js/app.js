@@ -264,7 +264,9 @@
         v.loop = true;
         v.playsInline = true;
         v.setAttribute('playsinline', '');
-        v.preload = 'metadata';
+        v.preload = 'auto';
+        // Imagem de capa: aparece na hora, enquanto o vídeo ainda está carregando
+        v.poster = src.replace(/\.mp4$/i, '.poster.jpg');
         v.setAttribute('aria-label', 'Vídeo de ' + p.nome);
         slide.appendChild(v);
         slide.appendChild(el('span', 'galeria__selo', '▶ Vídeo'));
