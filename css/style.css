@@ -889,6 +889,8 @@ body.modal-aberto { overflow: hidden; }
   font-size: 19px;
 }
 
+.rodape__data { margin-top: 4px; font-size: 10px; opacity: .8; }
+
 .rodape a {
   color: var(--chocolate);
   font-weight: 700;

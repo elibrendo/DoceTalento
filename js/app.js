@@ -497,4 +497,16 @@
   renderFiltros();
   renderGrade();
   renderCarrinho();
+
+  // Data e hora da última atualização do site (a do arquivo no servidor)
+  (function () {
+    const quando = new Date(document.lastModified);
+    if (isNaN(quando)) return;
+    document.getElementById('atualizacao').textContent = 'Última atualização: ' +
+      quando.toLocaleString('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      }).replace(',', ' às');
+  })();
 })();
