@@ -224,7 +224,8 @@
     ? new IntersectionObserver(function (entradas) {
         entradas.forEach(function (e) {
           const v = e.target;
-          if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+          v._visivel = e.isIntersecting && e.intersectionRatio >= 0.6;
+          if (v._visivel) {
             const tentativa = v.play();
             if (tentativa && tentativa.catch) tentativa.catch(function () {});
           } else {
@@ -253,6 +254,16 @@
         v.setAttribute('aria-label', 'Vídeo de ' + p.nome);
         slide.appendChild(v);
         slide.appendChild(el('span', 'galeria__selo', '▶ Vídeo'));
+
+        // Se o play() veio cedo demais (vídeo ainda carregando), tenta de novo quando ele estiver pronto
+        function tentarDeNovo() {
+          if (v._visivel && v.paused) {
+            const t = v.play();
+            if (t && t.catch) t.catch(function () {});
+          }
+        }
+        v.addEventListener('loadeddata', tentarDeNovo);
+        v.addEventListener('canplay', tentarDeNovo);
 
         if (observadorVideo) observadorVideo.observe(v);
       } else {
