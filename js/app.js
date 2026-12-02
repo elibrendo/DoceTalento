@@ -267,6 +267,9 @@
         v.preload = 'auto';
         // Imagem de capa: aparece na hora, enquanto o vídeo ainda está carregando
         v.poster = src.replace(/\.mp4$/i, '.poster.jpg');
+        // A mesma imagem fica também no fundo do slide: quando o iPhone tira a capa do vídeo
+        // antes do primeiro quadro, não aparece um flash branco
+        slide.style.backgroundImage = "url('" + v.poster + "')";
         v.setAttribute('aria-label', 'Vídeo de ' + p.nome);
         slide.appendChild(v);
         slide.appendChild(el('span', 'galeria__selo', '▶ Vídeo'));
