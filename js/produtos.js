@@ -139,6 +139,20 @@ const PRODUTOS = [
     categoria: ['pudins', 'natal'],
   },
   {
+    nome: 'Caixa brownie grande',
+    descricao: 'Recheios de brigadeiro com ninho com Nutella ou doce de leite.',
+    midias: ['img/natal/caixa-brownie-grande-1.jpeg', 'img/natal/caixa-brownie-grande-2.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 40 }],
+    categoria: 'natal',
+  },
+  {
+    nome: 'Barra Papai Noel',
+    descricao: 'Brigadeiro tradicional ou ninho.',
+    midias: ['img/natal/barra-papai-noel.jpeg'],
+    opcoes: [{ rotulo: 'Unidade', preco: 20 }],
+    categoria: 'natal',
+  },
+  {
     nome: 'Trufa lembrança natalina',
     descricao: 'Sabor brigadeiro.',
     midias: ['img/natal/trufa-lembranca.mp4', 'img/natal/trufa-lembranca.jpeg'],
@@ -160,24 +174,10 @@ const PRODUTOS = [
     categoria: 'natal',
   },
   {
-    nome: 'Caixa brownie grande',
-    descricao: 'Recheios de brigadeiro com ninho com Nutella ou doce de leite.',
-    midias: ['img/natal/caixa-brownie-grande-1.jpeg', 'img/natal/caixa-brownie-grande-2.jpeg'],
-    opcoes: [{ rotulo: 'Unidade', preco: 40 }],
-    categoria: 'natal',
-  },
-  {
     nome: 'Árvore natalina',
     descricao: 'Recheio de brigadeiro.',
     midias: ['img/natal/arvore-natalina.mp4', 'img/natal/arvore-natalina.jpeg'],
     opcoes: [{ rotulo: 'Unidade', preco: 12 }],
-    categoria: 'natal',
-  },
-  {
-    nome: 'Barra Papai Noel',
-    descricao: 'Brigadeiro tradicional ou ninho.',
-    midias: ['img/natal/barra-papai-noel.jpeg'],
-    opcoes: [{ rotulo: 'Unidade', preco: 20 }],
     categoria: 'natal',
   },
   {

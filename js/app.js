@@ -235,6 +235,20 @@
       }, { threshold: [0, 0.6] })
     : null;
 
+  // Alguns celulares só liberam o play automático depois do primeiro toque na página:
+  // a cada toque/rolagem, tenta de novo tocar os vídeos que estão visíveis e parados
+  function tocarVisiveis() {
+    document.querySelectorAll('video').forEach(function (v) {
+      if (v._visivel && v.paused) {
+        const t = v.play();
+        if (t && t.catch) t.catch(function () {});
+      }
+    });
+  }
+  ['touchstart', 'touchend', 'pointerdown', 'click', 'scroll'].forEach(function (nome) {
+    window.addEventListener(nome, tocarVisiveis, { passive: true, capture: true });
+  });
+
   function galeria(p) {
     const caixa = el('div', 'galeria');
     const trilho = el('div', 'galeria__trilho');
